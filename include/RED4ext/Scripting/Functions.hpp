@@ -3,6 +3,7 @@
 #include <RED4ext/CName.hpp>
 #include <RED4ext/CNamePool.hpp>
 #include <RED4ext/Containers/DynArray.hpp>
+#include <RED4ext/Containers/SortedArray.hpp>
 #include <RED4ext/HashMap.hpp>
 #include <RED4ext/InstanceType.hpp>
 #include <RED4ext/Memory/Allocators.hpp>
@@ -55,14 +56,14 @@ struct CBaseFunction : IFunction
         uint32_t isFinal : 1;          // 02
         uint32_t isEvent : 1;          // 03
         uint32_t isExec : 1;           // 04
-        uint32_t hasUndefinedBody : 1; // 05 Unused
-        uint32_t isTimer : 1;          // 06 Unused
+        uint32_t hasUndefinedBody : 1; // 05 - Unused
+        uint32_t isTimer : 1;          // 06 - Unused
         uint32_t isPrivate : 1;        // 07
         uint32_t isProtected : 1;      // 08
         uint32_t isPublic : 1;         // 09
         uint32_t b10 : 1;              // 0A
-        uint32_t b11 : 1;              // 0B
-        uint32_t b12 : 1;              // 0C
+        uint32_t isMod : 1;            // 0B - Function is defined by a mod
+        uint32_t isPatch : 1;          // 0C - Function is a patch or is being patched (annotated)
         uint32_t isConst : 1;          // 0D
         uint32_t isQuest : 1;          // 0E
         uint32_t isThreadsafe : 1;     // 0F
@@ -82,20 +83,20 @@ struct CBaseFunction : IFunction
     bool SetReturnType(CName aType);
     bool AddParam(CName aType, const char* aName, bool aIsOut = false, bool aIsOptional = false);
 
-    CName fullName;                 // 08
-    CName shortName;                // 10
-    CProperty* returnType;          // 18
-    int64_t unk20;                  // 20
-    DynArray<CProperty*> params;    // 28
-    DynArray<CProperty*> localVars; // 38
-    HashMap<uint64_t, void*> unk48; // 48
-    CCompiledCode bytecode;         // 78
-    Flags flags;                    // A8
-    int32_t unkAC;                  // AC
-    uint8_t unkB0[0x18];            // B0 - red::Set<uint64_t>, checked by the script call path
-    uint8_t unkC8[0x18];            // C8 - red::Set<uint64_t>, checked by the script call path
-    int64_t unkE0;                  // E0
-    CBaseFunction* unkE8;           // E8 - Redirect target used by the script call path when set
+    CName fullName;                        // 08
+    CName shortName;                       // 10
+    CProperty* returnType;                 // 18
+    int64_t unk20;                         // 20
+    DynArray<CProperty*> params;           // 28
+    DynArray<CProperty*> localVars;        // 38
+    HashMap<uint64_t, void*> unk48;        // 48
+    CCompiledCode bytecode;                // 78
+    Flags flags;                           // A8
+    int32_t unkAC;                         // AC
+    SortedArray<CBaseFunction*> wrappers;  // B0 - Chain of "wrapMethod" patches
+    SortedArray<CBaseFunction*> replacers; // C8 - Chain of "replaceMethod" patches
+    int8_t patchType;                      // E0 - Determines how patch function is executed
+    CBaseFunction* original;               // E8 - Patched function
 
 protected:
     static void Construct(CBaseFunction* aMemory, CName aFullName, CName aShortName, Flags aFlags);
