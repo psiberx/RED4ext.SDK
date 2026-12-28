@@ -18,9 +18,12 @@ and this project adheres to
 - Add `Detail::SetVtbl()` function (#241).
 - Add `FileManager`, an interface for accessing the file system (#250).
 - Add `CScriptedDataEnvironment` representing compiled script blob (#250).
-- Add `CScriptDataBinder` responsible for linking and creating script data (#250).
+- Add `CScriptDataBinder` responsible for creating and linking RTTI data (#250).
 - Add `ModEnv` representing a script mod environment (#250).
 - Add `ArchiveScope::PatchBase` and `ArchiveScope::PatchExtra` (#250).
+- Add `Flags<T>` wrapper to handle scoped enum `T` as bitmask (#250).
+- Add `RED4EXT_DEFINE_ENUM_FLAGS(T)` macro that enables bitwise operations on
+  scoped enum `T` resulting in `Flags<T>` (#250).
 
 ### Changed
 
