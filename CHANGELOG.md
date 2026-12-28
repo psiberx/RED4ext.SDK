@@ -34,13 +34,14 @@ and this project adheres to
 - Rename `ResourceToken::unk38` to `ioContext` (#241).
 - Change type of `ResourceToken::ioContext` to `SharedPtr<IOContext>` (#241).
 - Rename `EntityLayout::rootIndex` to `entityIndex` (#250).
-- Rename `CBaseFunction::Flags` bits `b11` and `b12` to `isMod` and `isPatch`
-  (#250).
-- Replace `CBaseFunction` fields `unkB0` and `unkC8` with `SortedArray` typed
-  `wrappers` and `replacers`, representing chains of `wrapMethod` and
-- `replaceMethod` patches (#250).
-- Rename `CBaseFunction`'s unknown fields `unkE0` and `unkE8` to `patchType`
-  and `original` (#250).
+- Rename `CBaseFunction::Flags::b11` to `isMod` (#250).
+- Rename `CBaseFunction::Flags::b12` to `isPatch` (#250).
+- Rename `CBaseFunction::unkB0` to `wrappers` (#250).
+- Change type of `CBaseFunction::wrappers` to `SortedArray<CBaseFunction*>` (#250).
+- Rename `CBaseFunction::unkC8` to `replacers` (#250).
+- Change type of `CBaseFunction::replacers` to `SortedArray<CBaseFunction*>` (#250).
+- Rename `CBaseFunction::unkE0` to `patchType` (#250).
+- Rename `CBaseFunction::unkE8` to `original` (#250).
 
 ### Removed
 
