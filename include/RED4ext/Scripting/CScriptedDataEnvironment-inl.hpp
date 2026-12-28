@@ -24,7 +24,7 @@ RED4EXT_INLINE RED4ext::CScriptedDataEnvironment::~CScriptedDataEnvironment()
 
 RED4EXT_INLINE bool RED4ext::CScriptedDataEnvironment::Load(const CString& aPath)
 {
-    auto file = FileManager::Get()->CreateFileReader(aPath, 1);
+    auto file = FileManager::Get()->CreateFileReader(aPath, FileMode::Buffered);
 
     if (!file)
     {
